@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sumit Yadav — Computer Vision, AI/ML &amp; Full-Stack Portfolio</title>
+  <meta name="description" content="Interactive portfolio of Sumit Yadav, Computer Vision, AI/ML, and Full-Stack Systems Engineer building industrial inspection platforms, ERP/MES systems, and enterprise automation.">
+  <meta property="og:title" content="Sumit Yadav — Computer Vision, AI/ML &amp; Full-Stack Portfolio">
+  <meta property="og:description" content="Interactive portfolio of Sumit Yadav, Computer Vision, AI/ML, and Full-Stack Systems Engineer building industrial inspection platforms, ERP/MES systems, and enterprise automation.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#FF92CB">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preload" href="fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Sumit Yadav",
+      "jobTitle": "Computer Vision, AI/ML & Full-Stack Systems Engineer",
+      "email": "mailto:sumityadav329@gmail.com",
+      "url": "https://sumitbondd.github.io/",
+      "sameAs": [
+        "https://github.com/sumityadav329",
+        "https://linkedin.com/in/sumityadav329"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Gurugram",
+        "addressCountry": "IN"
+      },
+      "knowsAbout": ["Computer Vision", "PatchCore Anomaly Detection", "PyTorch", "FastAPI", "React", "TypeScript", "Industrial Automation"]
+    }
+  }
+  </script>
+</head>
+<body>
+  <main class="wall grid-layer" id="wall" aria-label="Sumit Yadav Portfolio. Choose any panel to turn it over.">
+    <div class="col col-1">
+      <h1 class="h1-wrap"><button type="button" class="tile tile--pink tile--intro" data-i="0" data-topic="intro" data-area="name" aria-label="Sumit Yadav, introduction">
+        <span class="meta"><span>Gurugram, IN</span><time class="clock" id="local-clock">00:00</time></span>
+        <span class="big intro-big">SUMIT<br>YADAV<span class="burst" aria-hidden="true"></span></span>
+        <span class="hint">Tap any tile to flip it</span>
+      </button></h1>
+      <button type="button" class="tile tile--photo tile--about" data-i="1" data-topic="about" data-area="face" aria-label="About Sumit Yadav">
+        <img class="photo--portrait" src="assets/aistudio/sumit_headshot_1080_dark_e110bbb1.jpg" alt="Sumit Yadav smiling in glasses">
+      </button>
+    </div>
+
+    <div class="col col-2">
+      <button type="button" class="tile tile--paper tile--craft" data-i="2" data-topic="craft" data-area="craft" aria-label="My work as an AI/ML and full-stack systems engineer">
+        <span>AI/ML &amp;<br>full-stack<br>engineer<br>building<br>vision &amp;<br>ops tools.</span>
+      </button>
+      <button type="button" class="tile tile--photo tile--vision" data-i="3" data-topic="vision" data-area="tape" aria-label="Launch Nordic Vision live part defect inspector">
+        <canvas class="home-cv-canvas" id="home-cv-canvas" width="320" height="240" aria-hidden="true"></canvas>
+        <span class="cv-hud" aria-hidden="true">
+          <span class="cv-top">
+            <span class="cv-dot"></span>
+            <span>CAM 01 · PART ROI</span>
+          </span>
+          <span class="cv-bottom">
+            <span id="hud-status">PASS · 11ms</span>
+            <span class="cv-cta">INSPECT →</span>
+          </span>
+        </span>
+      </button>
+      <button type="button" class="tile tile--orange tile--wave" data-i="4" data-topic="wave" data-area="wave" aria-label="Live Defect Signal demo">
+        <svg class="waveform" id="home-waveform" viewBox="0 0 240 78" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <span>Live demos</span>
+      </button>
+    </div>
+
+    <div class="col col-3">
+      <button type="button" class="tile tile--blue tile--work" data-i="5" data-topic="work" data-area="work" aria-label="Selected work, five platforms">
+        <span class="cut" aria-hidden="true"></span>
+        <span class="meta work-meta"><span>Projects</span><span class="circle">05</span></span>
+        <span class="big work-big">SELECTED<br>WORK</span>
+      </button>
+      <button type="button" class="tile tile--photo tile--skate" data-i="6" data-topic="skate" data-area="skate" aria-label="Play Actuator Decay, a damping motion study">
+        <img class="photo--feeder" src="assets/aistudio/vision3_1634dcbb.JPG" alt="Sumit inspecting an industrial vibratory bowl feeder and stainless hopper">
+      </button>
+    </div>
+
+    <div class="col col-4">
+      <button type="button" class="tile tile--green tile--stack" data-i="7" data-topic="stack" data-area="stack" aria-label="My technology stack">
+        <span class="symbol" aria-hidden="true">
+          <svg viewBox="0 0 220 104" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="butt" stroke-linejoin="miter">
+            <path d="M68 11L14 52L68 93"/>
+            <path d="M152 11L206 52L152 93"/>
+            <path d="M130 4L90 100"/>
+          </svg>
+        </span>
+        <span>Stack</span>
+      </button>
+      <button type="button" class="tile tile--paper tile--notes" data-i="8" data-topic="notes" data-area="notes" aria-label="Engineering notes, two posts">
+        <span class="notes-head">Notes</span>
+        <span class="entry"><span class="num">01</span><span>Camera &amp; PLC<br>trigger timing</span></span>
+        <span class="entry"><span class="num">02</span><span>PatchCore &amp;<br>ONNX on the<br>line</span></span>
+      </button>
+      <button type="button" class="tile tile--pink tile--github" data-i="9" data-topic="github" data-area="git" aria-label="GitHub repositories">
+        <span>GitHub</span>
+        <span class="barcode" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div class="col col-5">
+      <button type="button" class="tile tile--orange tile--years" data-i="10" data-topic="years" data-area="years" aria-label="Experience, 2017 to 2026">
+        <span class="big years-big"><span>17</span><span class="rule" aria-hidden="true"></span><span>26</span></span>
+        <span>Experience</span>
+      </button>
+      <button type="button" class="tile tile--photo tile--off tile--reel" data-i="11" data-topic="gallery" data-area="off" aria-label="Open 7-photo Lab and Systems Gallery">
+        <img class="reel-img is-active photo--desk" src="assets/aistudio/vision4_16b369d1.JPG" alt="Sumit coding Nordic ERP and E-QMS modules in front of the systems whiteboard">
+        <img class="reel-img photo--lab" src="assets/aistudio/vision_machine_5a56aa27.JPG" alt="Sumit coding vision software late at night beside optical inspection rigs">
+        <img class="reel-img photo--coffee" src="assets/aistudio/vision_4840ffa9.jpg" alt="Architecture and product review session over coffee">
+        <span class="reel-badge" aria-hidden="true">
+          <span>LAB GALLERY</span>
+          <span id="reel-count">01 / 07</span>
+        </span>
+      </button>
+      <button type="button" class="tile tile--blue tile--hello" data-i="12" data-topic="hello" data-area="hello" aria-label="Say hello, contact Sumit Yadav">
+        <span class="big hello-big">SAY<br>HELLO.</span>
+        <span class="meta">Open for new projects</span>
+      </button>
+    </div>
+  </main>
+
+  <section class="spread grid-layer" id="spread" role="region" hidden></section>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden></div>
+  <button type="button" class="drive-fab" id="drive-fab" aria-label="Zip portfolio and save to Google Drive">↑ Zip &amp; Drive</button>
+  <div class="drive-modal" id="drive-modal" role="dialog" aria-modal="true" aria-label="Zip and Google Drive export" hidden></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <script src="stories.js" defer></script>
+  <script src="app.js" defer></script>
+  <script type="module" src="drive-export.js"></script>
+</body>
+</html>

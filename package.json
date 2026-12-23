@@ -1,0 +1,17 @@
+{
+  "name": "developer-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zero-build interactive portfolio served on port 3000",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js && node --check public/stories.js && node --check public/app.js",
+    "lint": "node --check server.js && node --check public/stories.js && node --check public/app.js"
+  },
+  "dependencies": {
+    "archiver": "^8.0.0",
+    "express": "^4.21.2"
+  }
+}
