@@ -63,8 +63,8 @@
   var cvPartIdx = 1;
   var cvScanStart = 0;
   var cvRaf = null;
-  var cvInspected = 1;
-  var cvPassed = 0;
+  var cvInspected = 42;
+  var cvPassed = 40;
   var cvLatency = 11.4;
   var cvPresets = [
     { name: 'PART #1042', angle: 0.2, od: '24.01mm', defects: [] },
@@ -78,8 +78,29 @@
   var cvPartOd = '24.02mm';
   var activeCvCanvas = null;
   var activeCvTelemetry = null;
+  var homeAmbientResume = null;
+  var homeAmbientRaf = null;
 
   var githubAbort = null;
+  var cachedRepos = null;
+  var TOPIC_TILE_INDEX = {
+    intro: 0,
+    about: 1,
+    craft: 2,
+    vision: 3,
+    tape: 3,
+    wave: 4,
+    work: 5,
+    skate: 6,
+    stack: 7,
+    notes: 8,
+    spring: 8,
+    github: 9,
+    years: 10,
+    gallery: 11,
+    off: 11,
+    hello: 12
+  };
 
   /* Contact form preserved state */
   var draftEmail = '';
@@ -137,7 +158,7 @@
 
   /* ---- Live local clock ---- */
   function startClock() {
-    var clockEl = document.getElementById('local-clock') || document.getElementById('london-clock');
+    var clockEl = document.getElementById('local-clock');
     if (!clockEl) return;
     var tz = (data && data.profile && data.profile.timeZone) || 'Asia/Kolkata';
     var fmt;
@@ -178,205 +199,218 @@
     ];
 
     function drawHomePartFrame(now) {
+      homeAmbientRaf = null;
       if (!homeCanvas) return;
-      if (selectedIndex === null) {
-        var ctx = homeCanvas.getContext('2d');
-        if (ctx) {
-          var W = homeCanvas.width;
-          var H = homeCanvas.height;
-          var cycleMs = 3000;
-          var reduced = prefersReducedMotion();
-          var partIdx = reduced ? 1 : Math.floor(now / cycleMs) % homeParts.length;
-          var localT = reduced ? 0.55 : (now % cycleMs) / cycleMs;
-          var part = homeParts[partIdx];
+      if (document.hidden || selectedIndex !== null) return;
+      var ctx = homeCanvas.getContext('2d');
+      if (ctx) {
+        var W = 320;
+        var H = 240;
+        var scaleX = homeCanvas.width / W;
+        var scaleY = homeCanvas.height / H;
+        ctx.setTransform(scaleX, 0, 0, scaleY, 0, 0);
+        var cycleMs = 3000;
+        var reduced = prefersReducedMotion();
+        var partIdx = reduced ? 1 : Math.floor(now / cycleMs) % homeParts.length;
+        var localT = reduced ? 0.55 : (now % cycleMs) / cycleMs;
+        var part = homeParts[partIdx];
 
-          /* Smooth rotary index motion: enter (0..0.16), hold & inspect (0.16..0.86), exit (0.86..1) */
-          var offsetX = 0;
-          if (!reduced) {
-            if (localT < 0.16) {
-              var eIn = 1 - Math.pow(1 - localT / 0.16, 3);
-              offsetX = -W * (1 - eIn);
-            } else if (localT > 0.86) {
-              var eOut = Math.pow((localT - 0.86) / 0.14, 2);
-              offsetX = W * eOut;
-            }
-          }
-
-          var cx = W / 2 + offsetX;
-          var cy = H / 2;
-          var outerR = 62;
-          var innerR = 26;
-          var inspected = localT >= 0.32;
-          var isFail = inspected && !!part.defect;
-
-          /* Backlit rotary glass optical table */
-          var bg = ctx.createRadialGradient(W / 2, H / 2, 16, W / 2, H / 2, 160);
-          bg.addColorStop(0, '#222830');
-          bg.addColorStop(0.68, '#13171d');
-          bg.addColorStop(1, '#0b0e12');
-          ctx.fillStyle = bg;
-          ctx.fillRect(0, 0, W, H);
-
-          /* Subtle calibration ticks */
-          ctx.strokeStyle = 'rgba(247, 243, 231, 0.07)';
-          ctx.lineWidth = 1;
-          for (var gx = 32; gx < W; gx += 32) {
-            ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
-          }
-          for (var gy = 32; gy < H; gy += 32) {
-            ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
-          }
-
-          /* Backlight stage ring */
-          ctx.beginPath();
-          ctx.arc(W / 2, H / 2, outerR + 22, 0, Math.PI * 2);
-          ctx.strokeStyle = 'rgba(247, 243, 231, 0.14)';
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-
-          /* Precision machined metallic part */
-          ctx.save();
-          ctx.beginPath();
-          ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
-          ctx.arc(cx, cy, innerR, 0, Math.PI * 2, true);
-          ctx.clip();
-
-          var metal = ctx.createLinearGradient(
-            cx - outerR * Math.cos(part.angle),
-            cy - outerR * Math.sin(part.angle),
-            cx + outerR * Math.cos(part.angle),
-            cy + outerR * Math.sin(part.angle)
-          );
-          metal.addColorStop(0, '#626a75');
-          metal.addColorStop(0.32, '#c5cdd6');
-          metal.addColorStop(0.52, '#edf2f7');
-          metal.addColorStop(0.76, '#848d99');
-          metal.addColorStop(1, '#4c535d');
-          ctx.fillStyle = metal;
-          ctx.fillRect(cx - outerR, cy - outerR, outerR * 2, outerR * 2);
-
-          ctx.strokeStyle = 'rgba(15, 18, 22, 0.16)';
-          ctx.lineWidth = 1;
-          for (var rg = innerR + 6; rg < outerR - 3; rg += 6) {
-            ctx.beginPath();
-            ctx.arc(cx, cy, rg, 0, Math.PI * 2);
-            ctx.stroke();
-          }
-
-          /* Render actual surface defect ON the part */
-          if (part.defect) {
-            var dfx = cx + part.defect.dx;
-            var dfy = cy + part.defect.dy;
-            if (inspected) {
-              var heat = ctx.createRadialGradient(dfx, dfy, 2, dfx, dfy, part.defect.r * 2.1);
-              heat.addColorStop(0, 'rgba(255, 240, 140, 0.92)');
-              heat.addColorStop(0.4, 'rgba(255, 87, 57, 0.78)');
-              heat.addColorStop(1, 'rgba(255, 87, 57, 0)');
-              ctx.fillStyle = heat;
-              ctx.beginPath();
-              ctx.arc(dfx, dfy, part.defect.r * 2.1, 0, Math.PI * 2);
-              ctx.fill();
-            }
-            ctx.save();
-            ctx.translate(dfx, dfy);
-            ctx.rotate(part.defect.ang);
-            ctx.strokeStyle = '#181412';
-            ctx.lineWidth = 2.4;
-            ctx.beginPath();
-            ctx.moveTo(-part.defect.r, -2);
-            ctx.lineTo(0, 2);
-            ctx.lineTo(part.defect.r, -1);
-            ctx.stroke();
-            ctx.restore();
-          }
-          ctx.restore();
-
-          /* Crisp part edges */
-          ctx.beginPath();
-          ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
-          ctx.strokeStyle = 'rgba(247, 243, 231, 0.65)';
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
-          ctx.stroke();
-
-          /* Laser inspection scan sweeping STRICTLY across the part ROI */
-          if (!reduced && localT >= 0.16 && localT < 0.34) {
-            var scanProg = (localT - 0.16) / 0.18;
-            var sy = (cy - outerR - 8) + scanProg * (outerR * 2 + 16);
-            ctx.fillStyle = 'rgba(70, 217, 134, 0.25)';
-            ctx.fillRect(cx - outerR - 8, sy - 10, (outerR + 8) * 2, 10);
-            ctx.fillStyle = '#46D986';
-            ctx.fillRect(cx - outerR - 8, sy, (outerR + 8) * 2, 2);
-          }
-
-          /* Accurate PART ROI bounding box locked tightly onto the inspected part */
-          if (localT >= 0.16 && localT <= 0.86) {
-            var roiPad = 8;
-            var rx = cx - outerR - roiPad;
-            var ry = cy - outerR - roiPad;
-            var rw = (outerR + roiPad) * 2;
-            var roiColor = isFail ? '#FF5739' : '#46D986';
-
-            ctx.strokeStyle = roiColor;
-            ctx.lineWidth = 1.8;
-            ctx.strokeRect(rx, ry, rw, rw);
-
-            /* Sub-pixel OD / ID center crosshair on part */
-            ctx.strokeStyle = 'rgba(70, 217, 134, 0.55)';
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(cx - 8, cy); ctx.lineTo(cx + 8, cy);
-            ctx.moveTo(cx, cy - 8); ctx.lineTo(cx, cy + 8);
-            ctx.stroke();
-
-            var partTag = part.id + ' · OD ' + part.od;
-            ctx.font = '700 10px monospace';
-            var ptw = ctx.measureText(partTag).width + 8;
-            ctx.fillStyle = roiColor;
-            ctx.fillRect(rx, ry - 14, ptw, 14);
-            ctx.fillStyle = '#151210';
-            ctx.fillText(partTag, rx + 4, ry - 3);
-
-            /* Tight DEFECT ROI locked directly onto the surface anomaly on the part */
-            if (isFail && part.defect) {
-              var bx = cx + part.defect.dx;
-              var by = cy + part.defect.dy;
-              var bp = part.defect.r + 6;
-              ctx.strokeStyle = '#FF5739';
-              ctx.lineWidth = 2;
-              ctx.strokeRect(bx - bp, by - bp, bp * 2, bp * 2);
-
-              var dTag = 'DEF ' + part.defect.score.toFixed(2);
-              var dtw = ctx.measureText(dTag).width + 6;
-              ctx.fillStyle = '#FF5739';
-              ctx.fillRect(bx - bp, by + bp + 2, dtw, 13);
-              ctx.fillStyle = '#151210';
-              ctx.fillText(dTag, bx - bp + 3, by + bp + 12);
-            }
-          }
-
-          if (statusEl) {
-            var nextStatus = !inspected
-              ? 'SCAN · ' + part.id
-              : (isFail ? 'REJECT · PLC' : 'PASS · ' + part.latency);
-            if (statusEl.textContent !== nextStatus) {
-              statusEl.textContent = nextStatus;
-            }
-          }
-          if (visionTile) {
-            visionTile.classList.toggle('is-alert', isFail);
+        /* Smooth rotary index motion: enter (0..0.16), hold & inspect (0.16..0.86), exit (0.86..1) */
+        var offsetX = 0;
+        if (!reduced) {
+          if (localT < 0.16) {
+            var eIn = 1 - Math.pow(1 - localT / 0.16, 3);
+            offsetX = -W * (1 - eIn);
+          } else if (localT > 0.86) {
+            var eOut = Math.pow((localT - 0.86) / 0.14, 2);
+            offsetX = W * eOut;
           }
         }
+
+        var cx = W / 2 + offsetX;
+        var cy = H / 2;
+        var outerR = 62;
+        var innerR = 26;
+        var inspected = localT >= 0.32;
+        var isFail = inspected && !!part.defect;
+
+        /* Backlit rotary glass optical table */
+        var bg = ctx.createRadialGradient(W / 2, H / 2, 16, W / 2, H / 2, 160);
+        bg.addColorStop(0, '#222830');
+        bg.addColorStop(0.68, '#13171d');
+        bg.addColorStop(1, '#0b0e12');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        /* Subtle calibration ticks */
+        ctx.strokeStyle = 'rgba(247, 243, 231, 0.07)';
+        ctx.lineWidth = 1;
+        for (var gx = 32; gx < W; gx += 32) {
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+        }
+        for (var gy = 32; gy < H; gy += 32) {
+          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+        }
+
+        /* Backlight stage ring */
+        ctx.beginPath();
+        ctx.arc(W / 2, H / 2, outerR + 22, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(247, 243, 231, 0.14)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        /* Precision machined metallic part */
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+        ctx.arc(cx, cy, innerR, 0, Math.PI * 2, true);
+        ctx.clip();
+
+        var metal = ctx.createLinearGradient(
+          cx - outerR * Math.cos(part.angle),
+          cy - outerR * Math.sin(part.angle),
+          cx + outerR * Math.cos(part.angle),
+          cy + outerR * Math.sin(part.angle)
+        );
+        metal.addColorStop(0, '#626a75');
+        metal.addColorStop(0.32, '#c5cdd6');
+        metal.addColorStop(0.52, '#edf2f7');
+        metal.addColorStop(0.76, '#848d99');
+        metal.addColorStop(1, '#4c535d');
+        ctx.fillStyle = metal;
+        ctx.fillRect(cx - outerR, cy - outerR, outerR * 2, outerR * 2);
+
+        ctx.strokeStyle = 'rgba(15, 18, 22, 0.16)';
+        ctx.lineWidth = 1;
+        for (var rg = innerR + 6; rg < outerR - 3; rg += 6) {
+          ctx.beginPath();
+          ctx.arc(cx, cy, rg, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        /* Render actual surface defect ON the part */
+        if (part.defect) {
+          var dfx = cx + part.defect.dx;
+          var dfy = cy + part.defect.dy;
+          if (inspected) {
+            var heat = ctx.createRadialGradient(dfx, dfy, 2, dfx, dfy, part.defect.r * 2.1);
+            heat.addColorStop(0, 'rgba(255, 240, 140, 0.92)');
+            heat.addColorStop(0.4, 'rgba(255, 87, 57, 0.78)');
+            heat.addColorStop(1, 'rgba(255, 87, 57, 0)');
+            ctx.fillStyle = heat;
+            ctx.beginPath();
+            ctx.arc(dfx, dfy, part.defect.r * 2.1, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.save();
+          ctx.translate(dfx, dfy);
+          ctx.rotate(part.defect.ang);
+          ctx.strokeStyle = '#181412';
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(-part.defect.r, -2);
+          ctx.lineTo(0, 2);
+          ctx.lineTo(part.defect.r, -1);
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.restore();
+
+        /* Crisp part edges */
+        ctx.beginPath();
+        ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(247, 243, 231, 0.65)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
+        ctx.stroke();
+
+        /* Laser inspection scan sweeping STRICTLY across the part ROI */
+        if (!reduced && localT >= 0.16 && localT < 0.34) {
+          var scanProg = (localT - 0.16) / 0.18;
+          var sy = (cy - outerR - 8) + scanProg * (outerR * 2 + 16);
+          ctx.fillStyle = 'rgba(70, 217, 134, 0.25)';
+          ctx.fillRect(cx - outerR - 8, sy - 10, (outerR + 8) * 2, 10);
+          ctx.fillStyle = '#46D986';
+          ctx.fillRect(cx - outerR - 8, sy, (outerR + 8) * 2, 2);
+        }
+
+        /* Accurate PART ROI bounding box locked tightly onto the inspected part */
+        if (localT >= 0.16 && localT <= 0.86) {
+          var roiPad = 8;
+          var rx = cx - outerR - roiPad;
+          var ry = cy - outerR - roiPad;
+          var rw = (outerR + roiPad) * 2;
+          var roiColor = isFail ? '#FF5739' : '#46D986';
+
+          ctx.strokeStyle = roiColor;
+          ctx.lineWidth = 1.8;
+          ctx.strokeRect(rx, ry, rw, rw);
+
+          /* Sub-pixel OD / ID center crosshair on part */
+          ctx.strokeStyle = 'rgba(70, 217, 134, 0.55)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(cx - 8, cy); ctx.lineTo(cx + 8, cy);
+          ctx.moveTo(cx, cy - 8); ctx.lineTo(cx, cy + 8);
+          ctx.stroke();
+
+          var partTag = part.id + ' · OD ' + part.od;
+          ctx.font = '700 10px monospace';
+          var ptw = ctx.measureText(partTag).width + 8;
+          ctx.fillStyle = roiColor;
+          ctx.fillRect(rx, ry - 14, ptw, 14);
+          ctx.fillStyle = '#151210';
+          ctx.fillText(partTag, rx + 4, ry - 3);
+
+          /* Tight DEFECT ROI locked directly onto the surface anomaly on the part */
+          if (isFail && part.defect) {
+            var bx = cx + part.defect.dx;
+            var by = cy + part.defect.dy;
+            var bp = part.defect.r + 6;
+            ctx.strokeStyle = '#FF5739';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(bx - bp, by - bp, bp * 2, bp * 2);
+
+            var dTag = 'DEF ' + part.defect.score.toFixed(2);
+            var dtw = ctx.measureText(dTag).width + 6;
+            ctx.fillStyle = '#FF5739';
+            ctx.fillRect(bx - bp, by + bp + 2, dtw, 13);
+            ctx.fillStyle = '#151210';
+            ctx.fillText(dTag, bx - bp + 3, by + bp + 12);
+          }
+        }
+
+        if (statusEl) {
+          var nextStatus = !inspected
+            ? 'SCAN · ' + part.id
+            : (isFail ? 'REJECT · PLC' : 'PASS · ' + part.latency);
+          if (statusEl.textContent !== nextStatus) {
+            statusEl.textContent = nextStatus;
+          }
+        }
+        if (visionTile) {
+          visionTile.classList.toggle('is-alert', isFail);
+        }
       }
-      if (!prefersReducedMotion()) {
-        window.requestAnimationFrame(drawHomePartFrame);
+      if (!prefersReducedMotion() && !document.hidden && selectedIndex === null) {
+        homeAmbientRaf = window.requestAnimationFrame(drawHomePartFrame);
       }
     }
 
+    homeAmbientResume = function () {
+      if (!homeCanvas || homeAmbientRaf !== null || document.hidden || selectedIndex !== null) return;
+      homeAmbientRaf = window.requestAnimationFrame(drawHomePartFrame);
+    };
+
     if (homeCanvas) {
-      window.requestAnimationFrame(drawHomePartFrame);
+      homeAmbientResume();
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && homeAmbientResume) {
+          homeAmbientResume();
+        }
+      });
     }
 
     var reelImgs = Array.prototype.slice.call(document.querySelectorAll('.tile--reel .reel-img'));
@@ -386,7 +420,7 @@
 
     if (reelImgs.length > 1 && !prefersReducedMotion()) {
       window.setInterval(function () {
-        if (selectedIndex !== null) return;
+        if (document.hidden || selectedIndex !== null) return;
         reelImgs[reelIdx].classList.remove('is-active');
         reelIdx = (reelIdx + 1) % reelImgs.length;
         reelImgs[reelIdx].classList.add('is-active');
@@ -611,8 +645,9 @@
     }
     var ctx = activeCvCanvas.getContext('2d');
     if (!ctx) return;
-    var W = activeCvCanvas.width;
-    var H = activeCvCanvas.height;
+    var W = 320;
+    var H = 240;
+    ctx.setTransform(activeCvCanvas.width / W, 0, 0, activeCvCanvas.height / H, 0, 0);
     var cx = W / 2;
     var cy = H / 2;
     var outerR = 78;
@@ -1049,6 +1084,8 @@
       var img = document.createElement('img');
       img.src = block.src;
       img.alt = block.alt || '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
       if (block.pos) {
         img.style.objectPosition = block.pos;
       }
@@ -1061,58 +1098,6 @@
         openLightbox(idx, pBtn);
       });
       cell.appendChild(pBtn);
-      return;
-    }
-
-    if (block.type === 'graphic') {
-      var gSvg = document.createElementNS(SVG_NS, 'svg');
-      gSvg.setAttribute('class', 'back-graphic');
-      gSvg.setAttribute('viewBox', '0 0 240 240');
-      gSvg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-      gSvg.setAttribute('role', 'img');
-      gSvg.setAttribute('aria-label', block.alt || 'Engineering graphic');
-
-      if (block.kind === 'vision') {
-        gSvg.innerHTML =
-          '<rect x="24" y="24" width="192" height="192" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="10 8"/>' +
-          '<path d="M24 68 V24 H68 M172 24 H216 V68 M216 172 V216 H172 M68 216 H24 V172" fill="none" stroke="currentColor" stroke-width="10"/>' +
-          '<circle cx="120" cy="120" r="48" fill="none" stroke="currentColor" stroke-width="7"/>' +
-          '<circle cx="120" cy="120" r="10" fill="currentColor"/>' +
-          '<path d="M120 52 V84 M120 156 V188 M52 120 H84 M156 120 H188" stroke="currentColor" stroke-width="6"/>';
-      } else if (block.kind === 'plc') {
-        var plcMarkup = '';
-        var activeCells = [0, 2, 3, 6, 9, 10, 12, 15];
-        for (var pi = 0; pi < 16; pi++) {
-          var colIdx = pi % 4;
-          var rowIdx = Math.floor(pi / 4);
-          var px = 26 + colIdx * 49;
-          var py = 26 + rowIdx * 49;
-          var isOn = activeCells.indexOf(pi) !== -1;
-          plcMarkup +=
-            '<rect x="' + px + '" y="' + py + '" width="40" height="40" ' +
-            (isOn
-              ? 'fill="currentColor"'
-              : 'fill="none" stroke="currentColor" stroke-width="4"') +
-            '/>';
-        }
-        gSvg.innerHTML = plcMarkup;
-      } else if (block.kind === 'damping') {
-        gSvg.innerHTML =
-          '<line x1="20" y1="184" x2="220" y2="184" stroke="currentColor" stroke-width="5"/>' +
-          '<path d="M24 184 Q56 32 88 184 Q112 96 136 184 Q156 136 176 184 Q194 162 214 184" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/>' +
-          '<circle cx="56" cy="108" r="9" fill="currentColor"/>' +
-          '<circle cx="112" cy="140" r="7" fill="currentColor"/>' +
-          '<circle cx="156" cy="160" r="5" fill="currentColor"/>';
-      } else {
-        gSvg.innerHTML =
-          '<rect x="26" y="26" width="84" height="84" fill="currentColor"/>' +
-          '<rect x="130" y="26" width="84" height="84" fill="none" stroke="currentColor" stroke-width="7"/>' +
-          '<rect x="26" y="130" width="84" height="84" fill="none" stroke="currentColor" stroke-width="7"/>' +
-          '<circle cx="172" cy="172" r="42" fill="currentColor"/>' +
-          '<path d="M110 68 H130 M68 110 V130 M110 172 H130" stroke="currentColor" stroke-width="7"/>';
-      }
-
-      cell.appendChild(gSvg);
       return;
     }
 
@@ -1335,34 +1320,50 @@
         var cvWrap = document.createElement('div');
         cvWrap.className = 'cv-stage';
         var cvs = document.createElement('canvas');
-        cvs.width = 320;
-        cvs.height = 240;
+        cvs.width = 640;
+        cvs.height = 480;
+        cvs.tabIndex = 0;
         cvs.className = 'cv-canvas';
-        cvs.setAttribute('role', 'img');
-        cvs.setAttribute('aria-label', 'Interactive Nordic Vision inspection viewport. Click part to inject a surface defect.');
+        cvs.setAttribute('role', 'button');
+        cvs.setAttribute('aria-label', 'Interactive Nordic Vision inspection viewport. Click part or press Enter to inject a surface defect.');
+
+        function injectDefectAt(rx, ry) {
+          if (cvDefects.length >= 4) cvDefects.shift();
+          var sev = Math.round((0.52 + Math.random() * 0.4) * 100) / 100;
+          cvDefects.push({
+            x: rx,
+            y: ry,
+            r: 13 + Math.round(Math.random() * 6),
+            type: Math.random() > 0.45 ? 'scratch' : 'pit',
+            severity: sev,
+            angle: (Math.random() - 0.5) * Math.PI
+          });
+          cvLatency = 10.6 + cvDefects.length * 1.1;
+          triggerCvScan();
+        }
+
         cvs.addEventListener('click', function (ev) {
           var rect = cvs.getBoundingClientRect();
           if (!rect.width || !rect.height) return;
-          var rx = ((ev.clientX - rect.left) / rect.width) * cvs.width;
-          var ry = ((ev.clientY - rect.top) / rect.height) * cvs.height;
-          var dist = Math.hypot(rx - cvs.width / 2, ry - cvs.height / 2);
+          var rx = ((ev.clientX - rect.left) / rect.width) * 320;
+          var ry = ((ev.clientY - rect.top) / rect.height) * 240;
+          var dist = Math.hypot(rx - 160, ry - 120);
           if (dist >= 28 && dist <= 82) {
-            if (cvDefects.length >= 4) cvDefects.shift();
-            var sev = Math.round((0.52 + Math.random() * 0.4) * 100) / 100;
-            cvDefects.push({
-              x: rx,
-              y: ry,
-              r: 13 + Math.round(Math.random() * 6),
-              type: Math.random() > 0.45 ? 'scratch' : 'pit',
-              severity: sev,
-              angle: (Math.random() - 0.5) * Math.PI
-            });
-            cvLatency = 10.6 + cvDefects.length * 1.1;
-            triggerCvScan();
+            injectDefectAt(rx, ry);
           } else {
             loadNextCvPart();
           }
         });
+
+        cvs.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            var ang = Math.random() * Math.PI * 2;
+            var rad = 44 + Math.random() * 26;
+            injectDefectAt(160 + Math.cos(ang) * rad, 120 + Math.sin(ang) * rad);
+          }
+        });
+
         var tip = document.createElement('span');
         tip.className = 'cv-tip';
         tip.textContent = 'Tap ring to inject defect';
@@ -1552,8 +1553,34 @@
         list.appendChild(link);
       }
 
+      function renderRepos(repos) {
+        if (!Array.isArray(repos) || repos.length === 0) return;
+        if (!list.isConnected) return;
+        list.textContent = '';
+        repos.slice(0, 3).forEach(function (repo) {
+          if (!repo || typeof repo.name !== 'string' || !repo.name) return;
+          var aLink = document.createElement('a');
+          aLink.className = 'ext';
+          aLink.href =
+            'https://github.com/' +
+            encodeURIComponent(username) +
+            '/' +
+            encodeURIComponent(repo.name);
+          aLink.target = '_blank';
+          aLink.rel = 'noopener noreferrer';
+          aLink.textContent = repo.name;
+          list.appendChild(aLink);
+        });
+        if (!list.firstChild) renderFallback();
+      }
+
       renderFallback();
       cell.appendChild(list);
+
+      if (cachedRepos) {
+        renderRepos(cachedRepos);
+        return;
+      }
 
       abortGithub();
       if (typeof AbortController !== 'undefined') {
@@ -1569,24 +1596,10 @@
           return res.json();
         })
         .then(function (repos) {
-          if (!Array.isArray(repos) || repos.length === 0) return;
-          if (!list.isConnected) return;
-          list.textContent = '';
-          repos.slice(0, 3).forEach(function (repo) {
-            if (!repo || typeof repo.name !== 'string' || !repo.name) return;
-            var aLink = document.createElement('a');
-            aLink.className = 'ext';
-            aLink.href =
-              'https://github.com/' +
-              encodeURIComponent(username) +
-              '/' +
-              encodeURIComponent(repo.name);
-            aLink.target = '_blank';
-            aLink.rel = 'noopener noreferrer';
-            aLink.textContent = repo.name;
-            list.appendChild(aLink);
-          });
-          if (!list.firstChild) renderFallback();
+          if (Array.isArray(repos) && repos.length > 0) {
+            cachedRepos = repos.slice(0, 3);
+            renderRepos(cachedRepos);
+          }
         })
         .catch(function () {
           /* Keep Visit GitHub fallback on network error, abort or rate limit. */
@@ -1647,6 +1660,8 @@
     }
 
     if (block.type === 'status') {
+      var stWrap = document.createElement('div');
+      stWrap.className = 'status-wrap';
       var stEl = document.createElement('div');
       stEl.className = 'status-text';
       stEl.setAttribute('aria-live', 'polite');
@@ -1656,7 +1671,36 @@
         : 'Demo only. A draft saves to your device.';
       stEl.textContent = draftStatus || initialMsg;
       ctxRefs.statusEl = stEl;
-      cell.appendChild(stEl);
+      stWrap.appendChild(stEl);
+
+      if (configured) {
+        var copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'status-copy-btn';
+        copyBtn.textContent = 'Copy email';
+        copyBtn.addEventListener('click', function () {
+          function onCopied() {
+            draftStatus = 'Copied ' + configured;
+            stEl.textContent = draftStatus;
+            copyBtn.textContent = 'Copied!';
+            window.setTimeout(function () {
+              if (copyBtn.isConnected) copyBtn.textContent = 'Copy email';
+            }, 2200);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(configured).then(onCopied, function () {
+              draftStatus = configured;
+              stEl.textContent = draftStatus;
+            });
+          } else {
+            draftStatus = configured;
+            stEl.textContent = draftStatus;
+          }
+        });
+        stWrap.appendChild(copyBtn);
+      }
+
+      cell.appendChild(stWrap);
     }
   }
 
@@ -1721,6 +1765,8 @@
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);
+          draftStatus = 'Opening mail app for ' + addr + '…';
+          if (st) st.textContent = draftStatus;
         } else {
           var blob = new Blob([body], { type: 'text/plain;charset=utf-8' });
           var url = URL.createObjectURL(blob);
@@ -1768,7 +1814,9 @@
           closeBtn.addEventListener('blur', function () {
             closeBtn.classList.remove('is-key-focus');
           });
-          closeBtn.addEventListener('click', closeSpread);
+          closeBtn.addEventListener('click', function () {
+            closeSpread(false);
+          });
           cell.appendChild(closeBtn);
         } else if (placement.reserved.has(j)) {
           cell.className = 'back back--blank';
@@ -1978,15 +2026,41 @@
     }
   }
 
+  /* ---- URL hash sync for deep-linking & browser Back ---- */
+  function setTopicHash(topicKey, replace) {
+    if (!window.history || !window.location) return;
+    var nextHash = topicKey ? '#' + encodeURIComponent(topicKey) : '';
+    if (window.location.hash === nextHash) return;
+    var nextUrl = window.location.pathname + window.location.search + nextHash;
+    try {
+      if (replace) {
+        window.history.replaceState({ topic: topicKey || null }, '', nextUrl);
+      } else {
+        window.history.pushState({ topic: topicKey || null }, '', nextUrl);
+      }
+    } catch (e) {}
+  }
+
+  function topicFromHash() {
+    var raw = (window.location.hash || '').replace(/^#/, '').trim();
+    if (!raw || !data || !data.stories || !data.stories[raw]) return null;
+    return raw;
+  }
+
   /* ---- Open spread from home ---- */
-  function openSpread(s, topicKey, openedByKey) {
+  function openSpread(s, topicKey, openedByKey, options) {
     if (isTransitioning || selectedIndex !== null) return;
     if (introCleanup) introCleanup();
+    var opts = options || {};
 
     selectedIndex = s;
     currentTopic = topicKey;
     pageIndex = 0;
     draftStatus = '';
+
+    if (!opts.skipHash) {
+      setTopicHash(topicKey, !!opts.replaceHash);
+    }
 
     var vw = window.innerWidth || 1;
     var vh = window.innerHeight || 1;
@@ -2007,7 +2081,7 @@
       built.closeBtn.focus({ preventScroll: true });
     }
 
-    if (prefersReducedMotion()) {
+    if (prefersReducedMotion() || opts.instant) {
       wallEl.classList.add('wall--covered');
       return;
     }
@@ -2062,12 +2136,15 @@
   }
 
   /* ---- Switch topic inside open spread ---- */
-  function switchTopic(nextTopic) {
+  function switchTopic(nextTopic, skipHash) {
     if (isTransitioning || selectedIndex === null) return;
     teardownDemos();
     currentTopic = nextTopic;
     pageIndex = 0;
     draftStatus = '';
+    if (!skipHash) {
+      setTopicHash(nextTopic, true);
+    }
 
     var built = buildSpreadDOM(selectedIndex, nextTopic, false);
     fitShortLabels();
@@ -2121,12 +2198,15 @@
   }
 
   /* ---- Close spread back to home poster ---- */
-  function closeSpread() {
+  function closeSpread(skipHash) {
     if (isTransitioning || selectedIndex === null) return;
     teardownDemos();
 
     var s = selectedIndex;
     wallEl.classList.remove('wall--covered');
+    if (!skipHash) {
+      setTopicHash('', true);
+    }
 
     function finishClose() {
       spreadEl.hidden = true;
@@ -2143,6 +2223,9 @@
       currentTopic = null;
       currentLayoutMode = null;
       isTransitioning = false;
+      if (homeAmbientResume) {
+        homeAmbientResume();
+      }
       if (homeTiles[s]) {
         homeTiles[s].focus({ preventScroll: true });
       }
@@ -2296,7 +2379,24 @@
     var img = document.createElement('img');
     img.src = item.src;
     img.alt = item.alt || item.title || '';
+    img.decoding = 'async';
     stage.appendChild(img);
+
+    var touchStartX = null;
+    stage.addEventListener('touchstart', function (ev) {
+      if (ev.touches && ev.touches.length === 1) {
+        touchStartX = ev.touches[0].clientX;
+      }
+    }, { passive: true });
+    stage.addEventListener('touchend', function (ev) {
+      if (touchStartX === null || !ev.changedTouches || !ev.changedTouches.length) return;
+      var dx = ev.changedTouches[0].clientX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(dx) >= 48) {
+        lightboxIndex = dx < 0 ? idx + 1 : idx - 1;
+        renderLightbox();
+      }
+    }, { passive: true });
 
     var footer = document.createElement('div');
     footer.className = 'lightbox-footer';
@@ -2350,6 +2450,8 @@
       var tImg = document.createElement('img');
       tImg.src = gItem.src;
       tImg.alt = '';
+      tImg.loading = 'lazy';
+      tImg.decoding = 'async';
       if (gItem.pos) tImg.style.objectPosition = gItem.pos;
       tb.appendChild(tImg);
       tb.addEventListener('click', function () {
@@ -2371,6 +2473,10 @@
     if (!lightboxEl || !data || !data.gallery || !data.gallery.length) return;
     lightboxReturnFocus = triggerEl || document.activeElement;
     lightboxIndex = typeof idx === 'number' ? idx : 0;
+    if (spreadEl && !spreadEl.hidden) {
+      spreadEl.inert = true;
+      spreadEl.setAttribute('aria-hidden', 'true');
+    }
     lightboxEl.hidden = false;
     renderLightbox();
   }
@@ -2380,6 +2486,10 @@
     lightboxEl.hidden = true;
     lightboxEl.innerHTML = '';
     lightboxIndex = null;
+    if (spreadEl) {
+      spreadEl.inert = false;
+      spreadEl.removeAttribute('aria-hidden');
+    }
     if (lightboxReturnFocus && typeof lightboxReturnFocus.focus === 'function') {
       lightboxReturnFocus.focus({ preventScroll: true });
     }
@@ -2406,7 +2516,7 @@
     if (selectedIndex === null || isTransitioning) return;
     if (e.key === 'Escape') {
       e.preventDefault();
-      closeSpread();
+      closeSpread(false);
       return;
     }
     if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
@@ -2459,8 +2569,23 @@
       });
     });
 
+    function syncFromLocation() {
+      var hashTopic = topicFromHash();
+      if (lightboxIndex !== null) closeLightbox();
+      if (!hashTopic) {
+        if (selectedIndex !== null) closeSpread(true);
+      } else if (selectedIndex === null) {
+        var tileIdx = typeof TOPIC_TILE_INDEX[hashTopic] === 'number' ? TOPIC_TILE_INDEX[hashTopic] : 0;
+        openSpread(tileIdx, hashTopic, false, { skipHash: true });
+      } else if (currentTopic !== hashTopic) {
+        switchTopic(hashTopic, true);
+      }
+    }
+
     window.addEventListener('resize', handleResize);
     window.addEventListener('keydown', handleKeydown);
+    window.addEventListener('popstate', syncFromLocation);
+    window.addEventListener('hashchange', syncFromLocation);
 
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function () {
@@ -2471,7 +2596,13 @@
       });
     }
 
-    runIntroIfFresh();
+    var initialTopic = topicFromHash();
+    if (initialTopic) {
+      var startIdx = typeof TOPIC_TILE_INDEX[initialTopic] === 'number' ? TOPIC_TILE_INDEX[initialTopic] : 0;
+      openSpread(startIdx, initialTopic, false, { skipHash: true, instant: true });
+    } else {
+      runIntroIfFresh();
+    }
   }
 
   if (document.readyState === 'loading') {

@@ -19,55 +19,55 @@ window.PORTFOLIO_DATA = {
     githubUsername: 'sumityadav329',
     contactEmail: 'sumityadav329@gmail.com',
     linkedinUrl: 'https://linkedin.com/in/sumityadav329',
-    resumeUrl: 'assets/aistudio/sumit-yadav-resume_6eaac8c6.pdf',
+    resumeUrl: 'sumit-yadav-resume.pdf',
     phone: '+91 9807036956'
   },
 
   gallery: [
     {
-      src: 'assets/aistudio/vision4_16b369d1.JPG',
+      src: 'assets/erp-whiteboard.jpg',
       title: 'Nordic ERP & E-QMS Engineering',
       caption: 'Shipping React/TypeScript operations modules (OperationsForm.tsx) in front of the live E-QMS IATF Audit, ERP reporting, and JWT token whiteboard.',
       alt: 'Sumit coding Nordic ERP and E-QMS on dual monitors in front of the engineering whiteboard',
       pos: '54% 48%'
     },
     {
-      src: 'assets/aistudio/vision_machine_5a56aa27.JPG',
+      src: 'assets/vision-lab.jpg',
       title: 'Late-Night Vision Lab',
       caption: 'Debugging Nordic Vision inspection pipelines late at night at Nordic Design House while teammates calibrate optical inspection rigs beside the desk.',
       alt: 'Sumit coding vision software late at night at Nordic Design House with teammates tuning optical rigs',
       pos: '46% 38%'
     },
     {
-      src: 'assets/aistudio/Screenshot_2026-12-23_at_11.08.35_PM_8339635f.png',
+      src: 'assets/defect-monitor.jpg',
       title: 'Live Defect Detection Monitor',
       caption: 'Testing multi-camera Pass/Fail defect classification live on the Nordic Vision interface during an evening inspection run.',
       alt: 'Sumit reviewing multi-camera Pass/Fail defect results on the Nordic Vision monitor',
       pos: '64% 48%'
     },
     {
-      src: 'assets/aistudio/vision2_1176313f.JPG',
+      src: 'assets/rotary-rig.jpg',
       title: 'Rotary Optical Inspection Rig',
       caption: 'Aligning the industrial Cognex camera, backlit glass rotary index table, and lighting optics for high-speed surface-defect and dimensional checks.',
       alt: 'Close-up of industrial optical vision rig with rotary glass table, LED backlight and camera',
       pos: '44% 55%'
     },
     {
-      src: 'assets/aistudio/vision3_1634dcbb.JPG',
+      src: 'assets/bowl-feeder.jpg',
       title: 'Feeder & Line Integration',
       caption: 'Validating part orientation from the stainless hopper and vibratory bowl feeder into the automated camera/PLC inspection zone.',
       alt: 'Sumit standing beside a stainless hopper and vibratory bowl feeder on the shop floor',
       pos: '48% 36%'
     },
     {
-      src: 'assets/aistudio/vision_4840ffa9.jpg',
+      src: 'assets/architecture-review.jpg',
       title: 'Architecture & Product Strategy',
       caption: 'Scoping system workflows, inspection milestones, and enterprise operations requirements over coffee and notebook sketches.',
       alt: 'Architecture and product review meeting over coffee with laptop and notebook',
       pos: '42% 38%'
     },
     {
-      src: 'assets/aistudio/sumit_headshot_1080_dark_e110bbb1.jpg',
+      src: 'assets/sumit-headshot.jpg',
       title: 'Sumit Yadav',
       caption: 'Computer Vision, AI/ML & Full-Stack Systems Engineer based in Sector 48, Gurugram, India.',
       alt: 'Portrait of Sumit Yadav smiling in glasses',
@@ -85,14 +85,14 @@ window.PORTFOLIO_DATA = {
       ],
       blocks: [
         { type: 'title', text: 'Hi, I’m Sumit.' },
-        { type: 'photo', src: 'assets/aistudio/sumit_headshot_1080_dark_e110bbb1.jpg', alt: 'Sumit Yadav', pos: '50% 22%' },
+        { type: 'photo', src: 'assets/sumit-headshot.jpg', alt: 'Sumit Yadav', pos: '50% 22%' },
         { type: 'topic', label: 'Vision demo', to: 'vision' },
         { type: 'topic', label: 'Lab gallery', to: 'gallery' },
         { type: 'topic', label: 'Selected work', to: 'work' },
-        { type: 'external', label: 'Resume PDF', href: 'assets/aistudio/sumit-yadav-resume_6eaac8c6.pdf' },
+        { type: 'external', label: 'Resume PDF', href: 'sumit-yadav-resume.pdf' },
         { type: 'topic', label: 'Say hello', to: 'hello' },
         { type: 'fact', text: 'Gurugram, IN' },
-        { type: 'photo', src: 'assets/aistudio/vision4_16b369d1.JPG', alt: 'Sumit coding Nordic ERP and E-QMS', pos: '54% 48%' }
+        { type: 'photo', src: 'assets/erp-whiteboard.jpg', alt: 'Sumit coding Nordic ERP and E-QMS', pos: '54% 48%' }
       ]
     },
 
@@ -105,11 +105,11 @@ window.PORTFOLIO_DATA = {
       ],
       blocks: [
         { type: 'title', text: 'Floor to stack' },
-        { type: 'photo', src: 'assets/aistudio/sumit_headshot_1080_dark_e110bbb1.jpg', alt: 'Sumit Yadav portrait', pos: '50% 22%' },
+        { type: 'photo', src: 'assets/sumit-headshot.jpg', alt: 'Sumit Yadav portrait', pos: '50% 22%' },
         { type: 'topic', label: 'Lab gallery', to: 'gallery' },
         { type: 'topic', label: 'Experience', to: 'years' },
-        { type: 'external', label: 'Resume PDF', href: 'assets/aistudio/sumit-yadav-resume_6eaac8c6.pdf' },
-        { type: 'photo', src: 'assets/aistudio/vision_4840ffa9.jpg', alt: 'Architecture review over coffee', pos: '42% 38%' },
+        { type: 'external', label: 'Resume PDF', href: 'sumit-yadav-resume.pdf' },
+        { type: 'photo', src: 'assets/architecture-review.jpg', alt: 'Architecture review over coffee', pos: '42% 38%' },
         { type: 'fact', text: 'B.Tech 2016' },
         { type: 'topic', label: 'Credentials', to: 'off' },
         { type: 'fact', text: 'Gurugram, IN' }
@@ -125,13 +125,13 @@ window.PORTFOLIO_DATA = {
       ],
       blocks: [
         { type: 'title', text: 'Systems craft' },
-        { type: 'photo', src: 'assets/aistudio/vision4_16b369d1.JPG', alt: 'Coding ERP and E-QMS in front of the whiteboard', pos: '54% 48%' },
+        { type: 'photo', src: 'assets/erp-whiteboard.jpg', alt: 'Coding ERP and E-QMS in front of the whiteboard', pos: '54% 48%' },
         { type: 'topic', label: 'Vision demo', to: 'vision' },
         { type: 'topic', label: 'Lab gallery', to: 'gallery' },
         { type: 'topic', label: 'Eng notes', to: 'notes' },
         { type: 'topic', label: 'My stack', to: 'stack' },
         { type: 'fact', text: 'GenICam + PLC' },
-        { type: 'photo', src: 'assets/aistudio/Screenshot_2026-12-23_at_11.08.35_PM_8339635f.png', alt: 'Nordic Vision multi-camera live monitor', pos: '64% 48%' },
+        { type: 'photo', src: 'assets/defect-monitor.jpg', alt: 'Nordic Vision multi-camera live monitor', pos: '64% 48%' },
         { type: 'fact', text: 'ONNX Runtime' }
       ]
     },
@@ -151,7 +151,7 @@ window.PORTFOLIO_DATA = {
         { type: 'control', kind: 'cvModes' },
         { type: 'stepper', kind: 'cvThresh' },
         { type: 'topic', label: 'PLC Trigger', to: 'tape' },
-        { type: 'photo', src: 'assets/aistudio/vision2_1176313f.JPG', alt: 'Rotary optical inspection rig', pos: '44% 55%' },
+        { type: 'photo', src: 'assets/rotary-rig.jpg', alt: 'Rotary optical inspection rig', pos: '44% 55%' },
         { type: 'topic', label: 'Lab gallery', to: 'gallery' }
       ]
     },
@@ -168,7 +168,7 @@ window.PORTFOLIO_DATA = {
         { type: 'control', kind: 'buttons' },
         { type: 'control', kind: 'play' },
         { type: 'stepper', kind: 'tempo' },
-        { type: 'photo', src: 'assets/aistudio/vision2_1176313f.JPG', alt: 'Rotary optical inspection machine', pos: '44% 55%' },
+        { type: 'photo', src: 'assets/rotary-rig.jpg', alt: 'Rotary optical inspection machine', pos: '44% 55%' },
         { type: 'topic', label: 'Vision demo', to: 'vision' },
         { type: 'topic', label: 'Timing note', to: 'notes' },
         { type: 'topic', label: 'Lab gallery', to: 'gallery' },
@@ -207,12 +207,12 @@ window.PORTFOLIO_DATA = {
       ],
       blocks: [
         { type: 'title', text: 'Selected work' },
-        { type: 'photo', src: 'assets/aistudio/vision4_16b369d1.JPG', alt: 'Building Nordic ERP and E-QMS', pos: '54% 48%' },
+        { type: 'photo', src: 'assets/erp-whiteboard.jpg', alt: 'Building Nordic ERP and E-QMS', pos: '54% 48%' },
         { type: 'topic', label: 'Vision demo', to: 'vision' },
         { type: 'topic', label: 'Lab gallery', to: 'gallery' },
-        { type: 'photo', src: 'assets/aistudio/Screenshot_2026-12-23_at_11.08.35_PM_8339635f.png', alt: 'Nordic Vision live inspection interface', pos: '64% 48%' },
+        { type: 'photo', src: 'assets/defect-monitor.jpg', alt: 'Nordic Vision live inspection interface', pos: '64% 48%' },
         { type: 'topic', label: 'PLC Trigger', to: 'tape' },
-        { type: 'external', label: 'Resume PDF', href: 'assets/aistudio/sumit-yadav-resume_6eaac8c6.pdf' },
+        { type: 'external', label: 'Resume PDF', href: 'sumit-yadav-resume.pdf' },
         { type: 'fact', text: '05 platforms' },
         { type: 'topic', label: 'Contact', to: 'hello' }
       ]
@@ -230,7 +230,7 @@ window.PORTFOLIO_DATA = {
         { type: 'control', kind: 'board' },
         { type: 'control', kind: 'jump' },
         { type: 'control', kind: 'landings' },
-        { type: 'photo', src: 'assets/aistudio/vision3_1634dcbb.JPG', alt: 'Vibratory bowl feeder and hopper inspection station', pos: '48% 36%' },
+        { type: 'photo', src: 'assets/bowl-feeder.jpg', alt: 'Vibratory bowl feeder and hopper inspection station', pos: '48% 36%' },
         { type: 'topic', label: 'Read the note', to: 'spring' },
         { type: 'topic', label: 'Vision demo', to: 'vision' },
         { type: 'topic', label: 'Lab gallery', to: 'gallery' },
@@ -254,7 +254,7 @@ window.PORTFOLIO_DATA = {
         { type: 'topic', label: 'Vision demo', to: 'vision' },
         { type: 'topic', label: 'GitHub', to: 'github' },
         { type: 'fact', text: 'GenICam · PLC' },
-        { type: 'photo', src: 'assets/aistudio/vision4_16b369d1.JPG', alt: 'Full-stack TypeScript and E-QMS build', pos: '54% 48%' }
+        { type: 'photo', src: 'assets/erp-whiteboard.jpg', alt: 'Full-stack TypeScript and E-QMS build', pos: '54% 48%' }
       ]
     },
 
@@ -268,7 +268,7 @@ window.PORTFOLIO_DATA = {
       ],
       blocks: [
         { type: 'title', text: 'Trigger timing' },
-        { type: 'photo', src: 'assets/aistudio/vision2_1176313f.JPG', alt: 'Rotary vision inspection hardware', pos: '44% 55%' },
+        { type: 'photo', src: 'assets/rotary-rig.jpg', alt: 'Rotary vision inspection hardware', pos: '44% 55%' },
         { type: 'fact', text: 'WebSockets' },
         { type: 'topic', label: 'Try PLC trigger', to: 'tape' },
         { type: 'topic', label: 'Vision demo', to: 'vision' },
@@ -289,7 +289,7 @@ window.PORTFOLIO_DATA = {
       ],
       blocks: [
         { type: 'title', text: 'Edge inference' },
-        { type: 'photo', src: 'assets/aistudio/vision3_1634dcbb.JPG', alt: 'Vibratory feeder and vision rig', pos: '48% 36%' },
+        { type: 'photo', src: 'assets/bowl-feeder.jpg', alt: 'Vibratory feeder and vision rig', pos: '48% 36%' },
         { type: 'fact', text: 'ONNX Runtime' },
         { type: 'topic', label: 'Vision demo', to: 'vision' },
         { type: 'topic', label: 'Try actuator', to: 'skate' },
@@ -312,11 +312,11 @@ window.PORTFOLIO_DATA = {
         { type: 'external', label: 'github/sumityadav329', href: 'https://github.com/sumityadav329' },
         { type: 'wave', f: 5 },
         { type: 'external', label: 'LinkedIn', href: 'https://linkedin.com/in/sumityadav329' },
-        { type: 'external', label: 'Resume PDF', href: 'assets/aistudio/sumit-yadav-resume_6eaac8c6.pdf' },
+        { type: 'external', label: 'Resume PDF', href: 'sumit-yadav-resume.pdf' },
         { type: 'topic', label: 'My stack', to: 'stack' },
         { type: 'topic', label: 'Lab gallery', to: 'gallery' },
         { type: 'fact', text: 'Python · TS' },
-        { type: 'photo', src: 'assets/aistudio/sumit_headshot_1080_dark_e110bbb1.jpg', alt: 'Sumit Yadav', pos: '50% 22%' }
+        { type: 'photo', src: 'assets/sumit-headshot.jpg', alt: 'Sumit Yadav', pos: '50% 22%' }
       ],
       configured: {
         article: [
@@ -330,10 +330,10 @@ window.PORTFOLIO_DATA = {
           { type: 'external', label: 'LinkedIn', href: 'https://linkedin.com/in/sumityadav329' },
           { type: 'topic', label: 'Lab gallery', to: 'gallery' },
           { type: 'topic', label: 'Vision demo', to: 'vision' },
-          { type: 'external', label: 'Resume PDF', href: 'assets/aistudio/sumit-yadav-resume_6eaac8c6.pdf' },
+          { type: 'external', label: 'Resume PDF', href: 'sumit-yadav-resume.pdf' },
           { type: 'topic', label: 'Contact', to: 'hello' },
           { type: 'fact', text: '@sumityadav329' },
-          { type: 'photo', src: 'assets/aistudio/sumit_headshot_1080_dark_e110bbb1.jpg', alt: 'Sumit Yadav', pos: '50% 22%' }
+          { type: 'photo', src: 'assets/sumit-headshot.jpg', alt: 'Sumit Yadav', pos: '50% 22%' }
         ]
       }
     },
@@ -349,12 +349,12 @@ window.PORTFOLIO_DATA = {
       ],
       blocks: [
         { type: 'title', text: '17—26' },
-        { type: 'photo', src: 'assets/aistudio/vision_machine_5a56aa27.JPG', alt: 'Late-night lab session at Nordic Design House', pos: '46% 38%' },
+        { type: 'photo', src: 'assets/vision-lab.jpg', alt: 'Late-night lab session at Nordic Design House', pos: '46% 38%' },
         { type: 'fact', text: 'Nordic Design House' },
         { type: 'topic', label: 'Projects', to: 'work' },
-        { type: 'external', label: 'Resume PDF', href: 'assets/aistudio/sumit-yadav-resume_6eaac8c6.pdf' },
+        { type: 'external', label: 'Resume PDF', href: 'sumit-yadav-resume.pdf' },
         { type: 'topic', label: 'Lab gallery', to: 'gallery' },
-        { type: 'photo', src: 'assets/aistudio/vision_4840ffa9.jpg', alt: 'Architecture strategy session', pos: '42% 38%' },
+        { type: 'photo', src: 'assets/architecture-review.jpg', alt: 'Architecture strategy session', pos: '42% 38%' },
         { type: 'topic', label: 'Credentials', to: 'off' },
         { type: 'fact', text: 'Gurugram, IN' }
       ]
@@ -369,14 +369,14 @@ window.PORTFOLIO_DATA = {
       ],
       blocks: [
         { type: 'title', text: 'Credentials' },
-        { type: 'external', label: 'Resume PDF', href: 'assets/aistudio/sumit-yadav-resume_6eaac8c6.pdf' },
+        { type: 'external', label: 'Resume PDF', href: 'sumit-yadav-resume.pdf' },
         { type: 'fact', text: 'B.Tech · AKTU' },
         { type: 'fact', text: 'DS Masters · 2023' },
         { type: 'topic', label: 'Lab gallery', to: 'gallery' },
         { type: 'external', label: 'LinkedIn', href: 'https://linkedin.com/in/sumityadav329' },
         { type: 'external', label: 'GitHub', href: 'https://github.com/sumityadav329' },
         { type: 'topic', label: 'Experience', to: 'years' },
-        { type: 'photo', src: 'assets/aistudio/vision4_16b369d1.JPG', alt: 'E-QMS whiteboard and coding station', pos: '54% 48%' }
+        { type: 'photo', src: 'assets/erp-whiteboard.jpg', alt: 'E-QMS whiteboard and coding station', pos: '54% 48%' }
       ]
     },
 
@@ -390,14 +390,14 @@ window.PORTFOLIO_DATA = {
       ],
       blocks: [
         { type: 'title', text: 'Lab gallery' },
-        { type: 'photo', src: 'assets/aistudio/vision4_16b369d1.JPG', alt: 'Nordic ERP and E-QMS whiteboard coding bench', pos: '54% 48%', galleryIndex: 0 },
-        { type: 'photo', src: 'assets/aistudio/vision_machine_5a56aa27.JPG', alt: 'Late-night vision lab coding session', pos: '46% 38%', galleryIndex: 1 },
-        { type: 'photo', src: 'assets/aistudio/Screenshot_2026-12-23_at_11.08.35_PM_8339635f.png', alt: 'Nordic Vision live multi-camera defect monitor', pos: '64% 48%', galleryIndex: 2 },
-        { type: 'photo', src: 'assets/aistudio/vision2_1176313f.JPG', alt: 'Rotary optical vision rig with Cognex camera', pos: '44% 55%', galleryIndex: 3 },
+        { type: 'photo', src: 'assets/erp-whiteboard.jpg', alt: 'Nordic ERP and E-QMS whiteboard coding bench', pos: '54% 48%', galleryIndex: 0 },
+        { type: 'photo', src: 'assets/vision-lab.jpg', alt: 'Late-night vision lab coding session', pos: '46% 38%', galleryIndex: 1 },
+        { type: 'photo', src: 'assets/defect-monitor.jpg', alt: 'Nordic Vision live multi-camera defect monitor', pos: '64% 48%', galleryIndex: 2 },
+        { type: 'photo', src: 'assets/rotary-rig.jpg', alt: 'Rotary optical vision rig with Cognex camera', pos: '44% 55%', galleryIndex: 3 },
         { type: 'control', kind: 'openGallery' },
-        { type: 'photo', src: 'assets/aistudio/vision_4840ffa9.jpg', alt: 'Architecture and product review over coffee', pos: '42% 38%', galleryIndex: 5 },
-        { type: 'photo', src: 'assets/aistudio/vision3_1634dcbb.JPG', alt: 'Vibratory bowl feeder and stainless hopper', pos: '48% 36%', galleryIndex: 4 },
-        { type: 'external', label: 'Resume PDF', href: 'assets/aistudio/sumit-yadav-resume_6eaac8c6.pdf' }
+        { type: 'photo', src: 'assets/architecture-review.jpg', alt: 'Architecture and product review over coffee', pos: '42% 38%', galleryIndex: 5 },
+        { type: 'photo', src: 'assets/bowl-feeder.jpg', alt: 'Vibratory bowl feeder and stainless hopper', pos: '48% 36%', galleryIndex: 4 },
+        { type: 'external', label: 'Resume PDF', href: 'sumit-yadav-resume.pdf' }
       ]
     },
 
@@ -414,10 +414,10 @@ window.PORTFOLIO_DATA = {
         { type: 'field', kind: 'message' },
         { type: 'submit' },
         { type: 'status' },
-        { type: 'photo', src: 'assets/aistudio/vision_4840ffa9.jpg', alt: 'Architecture and product strategy session over coffee', pos: '42% 38%' },
+        { type: 'photo', src: 'assets/architecture-review.jpg', alt: 'Architecture and product strategy session over coffee', pos: '42% 38%' },
         { type: 'external', label: 'LinkedIn', href: 'https://linkedin.com/in/sumityadav329' },
         { type: 'fact', text: '+91 9807036956' },
-        { type: 'external', label: 'Resume PDF', href: 'assets/aistudio/sumit-yadav-resume_6eaac8c6.pdf' }
+        { type: 'external', label: 'Resume PDF', href: 'sumit-yadav-resume.pdf' }
       ]
     }
   }

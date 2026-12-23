@@ -5,12 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sumit Yadav — Computer Vision, AI/ML &amp; Full-Stack Portfolio</title>
   <meta name="description" content="Interactive portfolio of Sumit Yadav, Computer Vision, AI/ML, and Full-Stack Systems Engineer building industrial inspection platforms, ERP/MES systems, and enterprise automation.">
+  <link rel="canonical" href="https://sumitbondd.github.io/">
   <meta property="og:title" content="Sumit Yadav — Computer Vision, AI/ML &amp; Full-Stack Portfolio">
   <meta property="og:description" content="Interactive portfolio of Sumit Yadav, Computer Vision, AI/ML, and Full-Stack Systems Engineer building industrial inspection platforms, ERP/MES systems, and enterprise automation.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#FF92CB">
+  <meta property="og:url" content="https://sumitbondd.github.io/">
+  <meta property="og:image" content="https://sumitbondd.github.io/assets/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sumit Yadav — Computer Vision, AI/ML &amp; Full-Stack Portfolio">
+  <meta name="twitter:description" content="Interactive portfolio of Sumit Yadav, Computer Vision, AI/ML, and Full-Stack Systems Engineer building industrial inspection platforms, ERP/MES systems, and enterprise automation.">
+  <meta name="twitter:image" content="https://sumitbondd.github.io/assets/og-card.jpg">
+  <meta name="theme-color" content="#FF90CB">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preload" href="fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
   {
@@ -22,6 +32,7 @@
       "jobTitle": "Computer Vision, AI/ML & Full-Stack Systems Engineer",
       "email": "mailto:sumityadav329@gmail.com",
       "url": "https://sumitbondd.github.io/",
+      "image": "https://sumitbondd.github.io/assets/sumit-headshot.jpg",
       "sameAs": [
         "https://github.com/sumityadav329",
         "https://linkedin.com/in/sumityadav329"
@@ -45,7 +56,7 @@
         <span class="hint">Tap any tile to flip it</span>
       </button></h1>
       <button type="button" class="tile tile--photo tile--about" data-i="1" data-topic="about" data-area="face" aria-label="About Sumit Yadav">
-        <img class="photo--portrait" src="assets/aistudio/sumit_headshot_1080_dark_e110bbb1.jpg" alt="Sumit Yadav smiling in glasses">
+        <img class="photo--portrait" src="assets/sumit-headshot.jpg" alt="Sumit Yadav smiling in glasses" width="1080" height="1080" fetchpriority="high" decoding="async">
       </button>
     </div>
 
@@ -54,7 +65,7 @@
         <span>AI/ML &amp;<br>full-stack<br>engineer<br>building<br>vision &amp;<br>ops tools.</span>
       </button>
       <button type="button" class="tile tile--photo tile--vision" data-i="3" data-topic="vision" data-area="tape" aria-label="Launch Nordic Vision live part defect inspector">
-        <canvas class="home-cv-canvas" id="home-cv-canvas" width="320" height="240" aria-hidden="true"></canvas>
+        <canvas class="home-cv-canvas" id="home-cv-canvas" width="640" height="480" aria-hidden="true"></canvas>
         <span class="cv-hud" aria-hidden="true">
           <span class="cv-top">
             <span class="cv-dot"></span>
@@ -79,7 +90,7 @@
         <span class="big work-big">SELECTED<br>WORK</span>
       </button>
       <button type="button" class="tile tile--photo tile--skate" data-i="6" data-topic="skate" data-area="skate" aria-label="Play Actuator Decay, a damping motion study">
-        <img class="photo--feeder" src="assets/aistudio/vision3_1634dcbb.JPG" alt="Sumit inspecting an industrial vibratory bowl feeder and stainless hopper">
+        <img class="photo--feeder" src="assets/bowl-feeder.jpg" alt="Sumit inspecting an industrial vibratory bowl feeder and stainless hopper" width="1200" height="1600" decoding="async">
       </button>
     </div>
 
@@ -111,9 +122,9 @@
         <span>Experience</span>
       </button>
       <button type="button" class="tile tile--photo tile--off tile--reel" data-i="11" data-topic="gallery" data-area="off" aria-label="Open 7-photo Lab and Systems Gallery">
-        <img class="reel-img is-active photo--desk" src="assets/aistudio/vision4_16b369d1.JPG" alt="Sumit coding Nordic ERP and E-QMS modules in front of the systems whiteboard">
-        <img class="reel-img photo--lab" src="assets/aistudio/vision_machine_5a56aa27.JPG" alt="Sumit coding vision software late at night beside optical inspection rigs">
-        <img class="reel-img photo--coffee" src="assets/aistudio/vision_4840ffa9.jpg" alt="Architecture and product review session over coffee">
+        <img class="reel-img is-active photo--desk" src="assets/erp-whiteboard.jpg" alt="Sumit coding Nordic ERP and E-QMS modules in front of the systems whiteboard" width="1600" height="1200" decoding="async">
+        <img class="reel-img photo--lab" src="assets/vision-lab.jpg" alt="Sumit coding vision software late at night beside optical inspection rigs" width="1546" height="1600" loading="lazy" decoding="async">
+        <img class="reel-img photo--coffee" src="assets/architecture-review.jpg" alt="Architecture and product review session over coffee" width="1600" height="900" loading="lazy" decoding="async">
         <span class="reel-badge" aria-hidden="true">
           <span>LAB GALLERY</span>
           <span id="reel-count">01 / 07</span>
@@ -128,12 +139,9 @@
 
   <section class="spread grid-layer" id="spread" role="region" hidden></section>
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden></div>
-  <button type="button" class="drive-fab" id="drive-fab" aria-label="Zip portfolio and save to Google Drive">↑ Zip &amp; Drive</button>
-  <div class="drive-modal" id="drive-modal" role="dialog" aria-modal="true" aria-label="Zip and Google Drive export" hidden></div>
   <div class="grain" aria-hidden="true"></div>
 
   <script src="stories.js" defer></script>
   <script src="app.js" defer></script>
-  <script type="module" src="drive-export.js"></script>
 </body>
 </html>
