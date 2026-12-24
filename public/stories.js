@@ -29,21 +29,21 @@ window.PORTFOLIO_DATA = {
       title: 'Nordic ERP & E-QMS Engineering',
       caption: 'Shipping React/TypeScript operations modules (OperationsForm.tsx) in front of the live E-QMS IATF Audit, ERP reporting, and JWT token whiteboard.',
       alt: 'Sumit coding Nordic ERP and E-QMS on dual monitors in front of the engineering whiteboard',
-      pos: '54% 48%'
+      pos: '62% 45%'
     },
     {
       src: 'assets/vision-lab.jpg',
       title: 'Late-Night Vision Lab',
       caption: 'Debugging Nordic Vision inspection pipelines late at night at Nordic Design House while teammates calibrate optical inspection rigs beside the desk.',
       alt: 'Sumit coding vision software late at night at Nordic Design House with teammates tuning optical rigs',
-      pos: '46% 38%'
+      pos: '46% 32%'
     },
     {
       src: 'assets/defect-monitor.jpg',
       title: 'Live Defect Detection Monitor',
       caption: 'Testing multi-camera Pass/Fail defect classification live on the Nordic Vision interface during an evening inspection run.',
       alt: 'Sumit reviewing multi-camera Pass/Fail defect results on the Nordic Vision monitor',
-      pos: '64% 48%'
+      pos: '44% 45%'
     },
     {
       src: 'assets/rotary-rig.jpg',
@@ -92,7 +92,7 @@ window.PORTFOLIO_DATA = {
         { type: 'external', label: 'Resume PDF', href: 'sumit-yadav-resume.pdf' },
         { type: 'topic', label: 'Say hello', to: 'hello' },
         { type: 'fact', text: 'Gurugram, IN' },
-        { type: 'photo', src: 'assets/erp-whiteboard.jpg', alt: 'Sumit coding Nordic ERP and E-QMS', pos: '54% 48%' }
+        { type: 'photo', src: 'assets/erp-whiteboard.jpg', alt: 'Sumit coding Nordic ERP and E-QMS', pos: '62% 45%' }
       ]
     },
 
@@ -125,13 +125,13 @@ window.PORTFOLIO_DATA = {
       ],
       blocks: [
         { type: 'title', text: 'Systems craft' },
-        { type: 'photo', src: 'assets/erp-whiteboard.jpg', alt: 'Coding ERP and E-QMS in front of the whiteboard', pos: '54% 48%' },
+        { type: 'photo', src: 'assets/erp-whiteboard.jpg', alt: 'Coding ERP and E-QMS in front of the whiteboard', pos: '62% 45%' },
         { type: 'topic', label: 'Vision demo', to: 'vision' },
         { type: 'topic', label: 'Lab gallery', to: 'gallery' },
         { type: 'topic', label: 'Eng notes', to: 'notes' },
         { type: 'topic', label: 'My stack', to: 'stack' },
         { type: 'fact', text: 'GenICam + PLC' },
-        { type: 'photo', src: 'assets/defect-monitor.jpg', alt: 'Nordic Vision multi-camera live monitor', pos: '64% 48%' },
+        { type: 'photo', src: 'assets/defect-monitor.jpg', alt: 'Nordic Vision multi-camera live monitor', pos: '44% 45%' },
         { type: 'fact', text: 'ONNX Runtime' }
       ]
     },
@@ -207,10 +207,10 @@ window.PORTFOLIO_DATA = {
       ],
       blocks: [
         { type: 'title', text: 'Selected work' },
-        { type: 'photo', src: 'assets/erp-whiteboard.jpg', alt: 'Building Nordic ERP and E-QMS', pos: '54% 48%' },
+        { type: 'photo', src: 'assets/erp-whiteboard.jpg', alt: 'Building Nordic ERP and E-QMS', pos: '62% 45%' },
         { type: 'topic', label: 'Vision demo', to: 'vision' },
         { type: 'topic', label: 'Lab gallery', to: 'gallery' },
-        { type: 'photo', src: 'assets/defect-monitor.jpg', alt: 'Nordic Vision live inspection interface', pos: '64% 48%' },
+        { type: 'photo', src: 'assets/defect-monitor.jpg', alt: 'Nordic Vision live inspection interface', pos: '44% 45%' },
         { type: 'topic', label: 'PLC Trigger', to: 'tape' },
         { type: 'external', label: 'Resume PDF', href: 'sumit-yadav-resume.pdf' },
         { type: 'fact', text: '05 platforms' },
@@ -254,7 +254,7 @@ window.PORTFOLIO_DATA = {
         { type: 'topic', label: 'Vision demo', to: 'vision' },
         { type: 'topic', label: 'GitHub', to: 'github' },
         { type: 'fact', text: 'GenICam · PLC' },
-        { type: 'photo', src: 'assets/erp-whiteboard.jpg', alt: 'Full-stack TypeScript and E-QMS build', pos: '54% 48%' }
+        { type: 'photo', src: 'assets/erp-whiteboard.jpg', alt: 'Full-stack TypeScript and E-QMS build', pos: '62% 45%' }
       ]
     },
 
@@ -349,7 +349,7 @@ window.PORTFOLIO_DATA = {
       ],
       blocks: [
         { type: 'title', text: '17—26' },
-        { type: 'photo', src: 'assets/vision-lab.jpg', alt: 'Late-night lab session at Nordic Design House', pos: '46% 38%' },
+        { type: 'photo', src: 'assets/vision-lab.jpg', alt: 'Late-night lab session at Nordic Design House', pos: '46% 32%' },
         { type: 'fact', text: 'Nordic Design House' },
         { type: 'topic', label: 'Projects', to: 'work' },
         { type: 'external', label: 'Resume PDF', href: 'sumit-yadav-resume.pdf' },
@@ -376,7 +376,7 @@ window.PORTFOLIO_DATA = {
         { type: 'external', label: 'LinkedIn', href: 'https://linkedin.com/in/sumityadav329' },
         { type: 'external', label: 'GitHub', href: 'https://github.com/sumityadav329' },
         { type: 'topic', label: 'Experience', to: 'years' },
-        { type: 'photo', src: 'assets/erp-whiteboard.jpg', alt: 'E-QMS whiteboard and coding station', pos: '54% 48%' }
+        { type: 'photo', src: 'assets/erp-whiteboard.jpg', alt: 'E-QMS whiteboard and coding station', pos: '62% 45%' }
       ]
     },
 
@@ -390,9 +390,9 @@ window.PORTFOLIO_DATA = {
       ],
       blocks: [
         { type: 'title', text: 'Lab gallery' },
-        { type: 'photo', src: 'assets/erp-whiteboard.jpg', alt: 'Nordic ERP and E-QMS whiteboard coding bench', pos: '54% 48%', galleryIndex: 0 },
-        { type: 'photo', src: 'assets/vision-lab.jpg', alt: 'Late-night vision lab coding session', pos: '46% 38%', galleryIndex: 1 },
-        { type: 'photo', src: 'assets/defect-monitor.jpg', alt: 'Nordic Vision live multi-camera defect monitor', pos: '64% 48%', galleryIndex: 2 },
+        { type: 'photo', src: 'assets/erp-whiteboard.jpg', alt: 'Nordic ERP and E-QMS whiteboard coding bench', pos: '62% 45%', galleryIndex: 0 },
+        { type: 'photo', src: 'assets/vision-lab.jpg', alt: 'Late-night vision lab coding session', pos: '46% 32%', galleryIndex: 1 },
+        { type: 'photo', src: 'assets/defect-monitor.jpg', alt: 'Nordic Vision live multi-camera defect monitor', pos: '44% 45%', galleryIndex: 2 },
         { type: 'photo', src: 'assets/rotary-rig.jpg', alt: 'Rotary optical vision rig with Cognex camera', pos: '44% 55%', galleryIndex: 3 },
         { type: 'control', kind: 'openGallery' },
         { type: 'photo', src: 'assets/architecture-review.jpg', alt: 'Architecture and product review over coffee', pos: '42% 38%', galleryIndex: 5 },

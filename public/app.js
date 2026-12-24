@@ -421,8 +421,10 @@
     if (reelImgs.length > 1 && !prefersReducedMotion()) {
       window.setInterval(function () {
         if (document.hidden || selectedIndex !== null) return;
+        var nextIdx = (reelIdx + 1) % reelImgs.length;
+        if (!reelImgs[nextIdx].complete || reelImgs[nextIdx].naturalWidth === 0) return;
         reelImgs[reelIdx].classList.remove('is-active');
-        reelIdx = (reelIdx + 1) % reelImgs.length;
+        reelIdx = nextIdx;
         reelImgs[reelIdx].classList.add('is-active');
         if (reelCount) {
           reelCount.textContent = reelLabels[reelIdx] || ('0' + (reelIdx + 1) + ' / 07');
@@ -1084,7 +1086,6 @@
       var img = document.createElement('img');
       img.src = block.src;
       img.alt = block.alt || '';
-      img.loading = 'lazy';
       img.decoding = 'async';
       if (block.pos) {
         img.style.objectPosition = block.pos;
@@ -2450,7 +2451,6 @@
       var tImg = document.createElement('img');
       tImg.src = gItem.src;
       tImg.alt = '';
-      tImg.loading = 'lazy';
       tImg.decoding = 'async';
       if (gItem.pos) tImg.style.objectPosition = gItem.pos;
       tb.appendChild(tImg);

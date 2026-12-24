@@ -218,12 +218,12 @@ input, textarea, a {
 }
 
 .tile > img.photo--lab {
-  object-position: 46% 38%;
+  object-position: 46% 32%;
   filter: contrast(1.07) saturate(1.05);
 }
 
 .tile > img.photo--desk {
-  object-position: 54% 48%;
+  object-position: 62% 45%;
   filter: contrast(1.06) saturate(1.06);
 }
 
@@ -1340,7 +1340,7 @@ input, textarea, a {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(21, 18, 16, 0.94);
+  background: rgba(21, 18, 16, 0.98);
   color: var(--paper);
   display: flex;
   align-items: center;
