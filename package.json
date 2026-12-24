@@ -1,14 +1,14 @@
 {
   "name": "developer-portfolio",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Zero-build interactive portfolio served on port 3000",
+  "description": "Zero-build interactive Computer Vision, AI/ML & Full-Stack portfolio served on port 3000",
   "main": "server.js",
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node --check server.js && node --check public/stories.js && node --check public/app.js",
-    "lint": "node --check server.js && node --check public/stories.js && node --check public/app.js"
+    "build": "node --check server.js && node --check public/stories.js && node --check public/app.js && node --check public/enhancements.js",
+    "lint": "node --check server.js && node --check public/stories.js && node --check public/app.js && node --check public/enhancements.js"
   },
   "dependencies": {
     "express": "^4.21.2"

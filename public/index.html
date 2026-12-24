@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="poster">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,7 +26,17 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script>
+    (function () {
+      try {
+        var saved = window.localStorage.getItem('sumitTheme');
+        if (saved === 'dark' || saved === 'poster') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -55,21 +65,21 @@
 <body>
   <main class="wall grid-layer" id="wall" aria-label="Sumit Yadav Portfolio. Choose any panel to turn it over.">
     <div class="col col-1">
-      <h1 class="h1-wrap"><button type="button" class="tile tile--pink tile--intro" data-i="0" data-topic="intro" data-area="name" aria-label="Sumit Yadav, introduction">
+      <h1 class="h1-wrap"><button type="button" class="tile tile--pink tile--intro" data-i="0" data-topic="intro" data-area="name" data-roi="IDENTITY · GURUGRAM_IN" aria-label="Sumit Yadav, introduction">
         <span class="meta"><span>Gurugram, IN</span><time class="clock" id="local-clock">00:00</time></span>
         <span class="big intro-big">SUMIT<br>YADAV<span class="burst" aria-hidden="true"></span></span>
-        <span class="hint">Tap any tile to flip it</span>
+        <span class="hint">Tap any tile · Press X for CV HUD</span>
       </button></h1>
-      <button type="button" class="tile tile--photo tile--about" data-i="1" data-topic="about" data-area="face" aria-label="About Sumit Yadav">
+      <button type="button" class="tile tile--photo tile--about" data-i="1" data-topic="about" data-area="face" data-roi="FACE_ID · CONF 0.99" aria-label="About Sumit Yadav">
         <img class="photo--portrait" src="assets/sumit-headshot.jpg" alt="Sumit Yadav smiling in glasses" width="1080" height="1080" fetchpriority="high" decoding="async">
       </button>
     </div>
 
     <div class="col col-2">
-      <button type="button" class="tile tile--paper tile--craft" data-i="2" data-topic="craft" data-area="craft" aria-label="My work as an AI/ML and full-stack systems engineer">
+      <button type="button" class="tile tile--paper tile--craft" data-i="2" data-topic="craft" data-area="craft" data-roi="SYSTEMS_CRAFT · FULLSTACK" aria-label="My work as an AI/ML and full-stack systems engineer">
         <span>AI/ML &amp;<br>full-stack<br>engineer<br>building<br>vision &amp;<br>ops tools.</span>
       </button>
-      <button type="button" class="tile tile--photo tile--vision" data-i="3" data-topic="vision" data-area="tape" aria-label="Launch Nordic Vision live part defect inspector">
+      <button type="button" class="tile tile--photo tile--vision" data-i="3" data-topic="vision" data-area="tape" data-roi="PATCHCORE_LIVE · WEBCAM/IMG" aria-label="Launch Nordic Vision real-time defect and edge inspector">
         <canvas class="home-cv-canvas" id="home-cv-canvas" width="640" height="480" aria-hidden="true"></canvas>
         <span class="cv-hud" aria-hidden="true">
           <span class="cv-top">
@@ -82,25 +92,29 @@
           </span>
         </span>
       </button>
-      <button type="button" class="tile tile--orange tile--wave" data-i="4" data-topic="wave" data-area="wave" aria-label="Live Defect Signal demo">
+      <button type="button" class="tile tile--orange tile--wave" data-i="4" data-topic="wave" data-area="wave" data-roi="ANOMALY_SIGNAL · 52_CH" aria-label="Live Defect Signal demo">
         <svg class="waveform" id="home-waveform" viewBox="0 0 240 78" preserveAspectRatio="none" aria-hidden="true"></svg>
         <span>Live demos</span>
       </button>
     </div>
 
     <div class="col col-3">
-      <button type="button" class="tile tile--blue tile--work" data-i="5" data-topic="work" data-area="work" aria-label="Selected work, five platforms">
+      <button type="button" class="tile tile--blue tile--work" data-i="5" data-topic="work" data-area="work" data-roi="PROD_SYSTEMS · 05_APPS" aria-label="Selected work, five production platforms">
         <span class="cut" aria-hidden="true"></span>
         <span class="meta work-meta"><span>Projects</span><span class="circle">05</span></span>
         <span class="big work-big">SELECTED<br>WORK</span>
       </button>
-      <button type="button" class="tile tile--photo tile--skate" data-i="6" data-topic="skate" data-area="skate" aria-label="Play Actuator Decay, a damping motion study">
-        <img class="photo--feeder" src="assets/bowl-feeder.jpg" alt="Sumit inspecting an industrial vibratory bowl feeder and stainless hopper" width="1200" height="1600" decoding="async">
+      <button type="button" class="tile tile--photo tile--pipeline" data-i="6" data-topic="pipeline" data-area="skate" data-roi="CV_PIPELINE · 06_STAGES" aria-label="Explore 6-step factory Computer Vision production pipeline">
+        <img class="photo--rig" src="assets/rotary-rig.jpg" alt="Cognex industrial camera and backlit glass rotary optical inspection rig" width="1600" height="1200" decoding="async">
+        <span class="reel-badge" aria-hidden="true">
+          <span>PIPELINE</span>
+          <span>06 STAGES</span>
+        </span>
       </button>
     </div>
 
     <div class="col col-4">
-      <button type="button" class="tile tile--green tile--stack" data-i="7" data-topic="stack" data-area="stack" aria-label="My technology stack">
+      <button type="button" class="tile tile--green tile--stack" data-i="7" data-topic="stack" data-area="stack" data-roi="TECH_STACK · PY_TS_ONNX" aria-label="My technology stack">
         <span class="symbol" aria-hidden="true">
           <svg viewBox="0 0 220 104" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="butt" stroke-linejoin="miter">
             <path d="M68 11L14 52L68 93"/>
@@ -110,43 +124,65 @@
         </span>
         <span>Stack</span>
       </button>
-      <button type="button" class="tile tile--paper tile--notes" data-i="8" data-topic="notes" data-area="notes" aria-label="Engineering notes, two posts">
+      <button type="button" class="tile tile--paper tile--notes" data-i="8" data-topic="notes" data-area="notes" data-roi="ENG_NOTES · 02_POSTS" aria-label="Engineering notes, two posts">
         <span class="notes-head">Notes</span>
         <span class="entry"><span class="num">01</span><span>Camera &amp; PLC<br>trigger timing</span></span>
         <span class="entry"><span class="num">02</span><span>PatchCore &amp;<br>ONNX on the<br>line</span></span>
       </button>
-      <button type="button" class="tile tile--pink tile--github" data-i="9" data-topic="github" data-area="git" aria-label="GitHub repositories">
+      <button type="button" class="tile tile--pink tile--github" data-i="9" data-topic="github" data-area="git" data-roi="GITHUB_API · @SUMITYADAV329" aria-label="GitHub repositories">
         <span>GitHub</span>
         <span class="barcode" aria-hidden="true"></span>
       </button>
     </div>
 
     <div class="col col-5">
-      <button type="button" class="tile tile--orange tile--years" data-i="10" data-topic="years" data-area="years" aria-label="Experience, 2017 to 2026">
+      <button type="button" class="tile tile--orange tile--years" data-i="10" data-topic="years" data-area="years" data-roi="CAREER_PATH · OPS_TO_AI" aria-label="Career path from operations to AI and CV engineering, 2017 to 2026">
         <span class="big years-big"><span>17</span><span class="rule" aria-hidden="true"></span><span>26</span></span>
-        <span>Experience</span>
+        <span>Ops → AI/CV</span>
       </button>
-      <button type="button" class="tile tile--photo tile--off tile--reel" data-i="11" data-topic="gallery" data-area="off" aria-label="Open 7-photo Lab and Systems Gallery">
+      <button type="button" class="tile tile--photo tile--off tile--reel" data-i="11" data-topic="gallery" data-area="off" data-roi="LAB_GALLERY · 08_FRAMES" aria-label="Open 8-photo Lab and Systems Gallery">
         <img class="reel-img is-active photo--desk" src="assets/erp-whiteboard.jpg" alt="Sumit coding Nordic ERP and E-QMS modules in front of the systems whiteboard" width="1600" height="1200" decoding="async">
         <img class="reel-img photo--lab" src="assets/vision-lab.jpg" alt="Sumit coding vision software late at night beside optical inspection rigs" width="1546" height="1600" decoding="async">
         <img class="reel-img photo--coffee" src="assets/architecture-review.jpg" alt="Architecture and product review session over coffee" width="1600" height="900" decoding="async">
         <span class="reel-badge" aria-hidden="true">
           <span>LAB GALLERY</span>
-          <span id="reel-count">01 / 07</span>
+          <span id="reel-count">01 / 08</span>
         </span>
       </button>
-      <button type="button" class="tile tile--blue tile--hello" data-i="12" data-topic="hello" data-area="hello" aria-label="Say hello, contact Sumit Yadav">
+      <button type="button" class="tile tile--blue tile--hello" data-i="12" data-topic="hello" data-area="hello" data-roi="CONTACT · OPEN_FOR_ROLES" aria-label="Say hello, contact Sumit Yadav">
         <span class="big hello-big">SAY<br>HELLO.</span>
         <span class="meta">Open for new projects</span>
       </button>
     </div>
   </main>
 
+  <nav class="hud-dock" id="hud-dock" aria-label="Quick portfolio tools">
+    <button type="button" class="dock-btn dock-btn--xray" id="btn-xray" aria-pressed="false" title="Toggle Machine Vision X-Ray HUD (Shortcut: X)">
+      <span class="dock-dot" aria-hidden="true"></span><span>CV HUD</span><kbd>X</kbd>
+    </button>
+    <button type="button" class="dock-btn dock-btn--brief" id="btn-brief" title="Open 30-second Recruiter Brief (Shortcut: B)">
+      <span>30s Brief</span><kbd>B</kbd>
+    </button>
+    <button type="button" class="dock-btn" id="btn-theme" aria-pressed="false" title="Toggle Poster / Lab Dark theme (Shortcut: T)">
+      <span id="theme-label">Lab Dark</span><kbd>T</kbd>
+    </button>
+    <button type="button" class="dock-btn" id="btn-cmd" title="Open Command Palette (Shortcut: ⌘K or /)">
+      <span>Jump</span><kbd>⌘K</kbd>
+    </button>
+    <a class="dock-btn dock-btn--resume" href="sumit-yadav-resume.pdf" target="_blank" rel="noopener noreferrer" title="Download Resume PDF">
+      <span>Resume ↗</span>
+    </a>
+  </nav>
+
+  <div class="xray-layer" id="xray-layer" aria-hidden="true" hidden></div>
   <section class="spread grid-layer" id="spread" role="region" hidden></section>
+  <div class="brief-modal" id="brief-modal" role="dialog" aria-modal="true" aria-label="30-Second Recruiter Brief" hidden></div>
+  <div class="cmd-modal" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Command palette" hidden></div>
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden></div>
   <div class="grain" aria-hidden="true"></div>
 
-  <script src="stories.js?v=2" defer></script>
-  <script src="app.js?v=2" defer></script>
+  <script src="stories.js?v=3" defer></script>
+  <script src="app.js?v=3" defer></script>
+  <script src="enhancements.js?v=3" defer></script>
 </body>
 </html>
